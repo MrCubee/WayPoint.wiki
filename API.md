@@ -47,14 +47,35 @@ If you want to interact with the plugin, you will have various events and course
 
 ## Interactions
 
+### Turn on player's gps
+```skript
+(set|setup|start|turn on|guide) %player%['s] gps to %location%
+```
+
+### Turn off player's gps
+```skript
+(gsp stop|stop gps) [of] %player%
+```
+```skript
+(stop|turn off) %player%['s] gps
+```
+
 ### Get a player's waypoint.
 ```skript
-get %player% waypoint[s]
+get %player%['s] waypoint[s]
+```
+
+### Get specific player waypint.
+```skript
+get %player%['s] %string% waypoint
 ```
 
 ### Add a waypoint to the player.
 ```skript
-[add|set] %waypoint% to %player%
+add %waypoint% to %player%
+```
+```skript
+add %waypoint% to %player%['s] waypoint[s]
 ```
 
 ### Deleted a player's waypoint.
@@ -89,4 +110,13 @@ on player create waypoint:
 Call when the player deletes a waypoint.
 ```skript
 on player remove waypoint:
+```
+
+## Examples
+### Create waypoint command
+```skript
+command /cwp <string>
+    trigger:
+        set {_waypoint} to new 
+    
 ```
